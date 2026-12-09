@@ -69,7 +69,7 @@ ${allRoutes.map(route => `  <url>
 </urlset>`;
 
   fs.writeFileSync(sitemapPath, xml);
-  console.log(`✅ Sitemap generado en ${sitemapPath} con ${allRoutes.length} URLs`);
+  console.log(`Sitemap generado en ${sitemapPath} con ${allRoutes.length} URLs`);
 }
 
 generateSitemap();

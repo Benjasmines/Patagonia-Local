@@ -2,7 +2,7 @@
 
 Portal regional, directorio comercial y guía turística de la Patagonia chilena. Optimizado para despliegue en **Cloudflare Pages**.
 
-## 🚀 Stack Tecnológico
+## Stack Tecnologico
 
 - **Framework**: Astro 5 + React 18 + TypeScript
 - **Estilos**: Tailwind CSS (Mobile-first, diseño responsivo)
@@ -42,7 +42,7 @@ patagonia-local/
 └── package.json
 ```
 
-## 🛠️ Desarrollo Local
+## Desarrollo Local
 
 ```bash
 # Instalar dependencias
@@ -58,7 +58,7 @@ npm run build
 npm run preview
 ```
 
-## 📊 Datos y Contenido
+## Datos y Contenido
 
 Los datos se gestionan en `src/data/` como archivos TypeScript tipados:
 
@@ -69,7 +69,7 @@ Los datos se gestionan en `src/data/` como archivos TypeScript tipados:
 
 Para migrar a CMS/API/Cloudflare D1: reemplazar imports por fetches.
 
-## 🎨 Personalización
+## Personalizacion
 
 ### Colores (tailwind.config.mjs)
 ```js
@@ -94,7 +94,7 @@ colors: {
 - Focus visible en todos los elementos
 - `prefers-reduced-motion` respetado
 
-## 🔍 SEO Técnico
+## SEO Tecnico
 
 - Meta tags completos + Open Graph + Twitter Cards
 - JSON-LD: `WebSite` (SearchAction), `Organization`, `LocalBusiness`, `ItemList`
@@ -103,14 +103,14 @@ colors: {
 - Imágenes con `alt` descriptivos
 - Datos estructurados en cada ficha de comercio/atractivo
 
-## 📱 PWA Ready
+## PWA Ready
 
 - `site.webmanifest` con shortcuts
 - Iconos múltiples tamaños
 - `theme-color` meta tag
 - Service Worker se puede agregar fácilmente
 
-## 🧪 Scripts Disponibles
+## Scripts Disponibles
 
 ```bash
 npm run dev          # Dev server (puerto 4321)
@@ -120,11 +120,11 @@ npm run astro        # CLI de Astro
 node scripts/generate-sitemap.mjs  # Genera sitemap.xml manualmente
 ```
 
-## 📝 Licencia
+## Licencia
 
 MIT - Libre para uso comercial y personal.
 
-## 🤝 Contribuir
+## Contribuir
 
 1. Fork del repo
 2. Crea branch (`git checkout -b feature/nueva-funcionalidad`)
@@ -134,4 +134,4 @@ MIT - Libre para uso comercial y personal.
 
 ---
 
-**Desarrollado con ❤️ para la comunidad de Magallanes**
+**Desarrollado para la comunidad de Magallanes**
