@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://todopuntaarenas.cl/sitemap.xml
+
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /assets/

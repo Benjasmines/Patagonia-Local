@@ -1,0 +1,30 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Header } from '@/components/sections/Header';
+import { Hero } from '@/components/sections/Hero';
+import { Categories } from '@/components/sections/Categories';
+import { Directory } from '@/components/sections/Directory';
+import { Tourism } from '@/components/sections/Tourism';
+import { UtilityData } from '@/components/sections/UtilityData';
+import { Advertise } from '@/components/sections/Advertise';
+import { Footer } from '@/components/sections/Footer';
+---
+
+<Layout
+  title="Patagonia Local - Portal regional, directorio comercial y guía turística de la Patagonia chilena"
+  description="Encuentra todo en la Patagonia chilena: restaurantes, hoteles, tours, farmacias, talleres y servicios. Directorio verificado, guía turística y datos de emergencia para residentes y visitantes."
+  image="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80"
+  type="website"
+  tags={["Patagonia", "Punta Arenas", "Magallanes", "Directorio", "Turismo", "Comercios", "Servicios", "Chile"]}
+>
+  <Header client:load />
+  <main id="main-content">
+    <Hero client:load />
+    <Categories client:load />
+    <Directory client:load />
+    <Tourism client:load />
+    <UtilityData client:load />
+    <Advertise client:load />
+  </main>
+  <Footer client:load />
+</Layout>
