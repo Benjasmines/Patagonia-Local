@@ -253,7 +253,7 @@ export const climaInicial: ClimaWidget = {
   icon: 'cloud-sun',
   wind: 'SW 25 km/h',
   humidity: 72,
-  updatedAt: new Date().toISOString(),
+  updatedAt: '2024-12-09T00:00:00.000Z',
   forecast: [
     { day: 'Hoy', min: 4, max: 10, condition: 'Parcialmente nublado', icon: 'cloud-sun' },
     { day: 'Mañana', min: 3, max: 9, condition: 'Lluvias dispersas', icon: 'cloud-rain' },

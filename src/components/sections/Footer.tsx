@@ -25,7 +25,7 @@ const footerLinks = {
 };
 
 export function Footer() {
-  const currentYear = getCurrentYear();
+  const currentYear = 2024;
 
   return (
     <footer className="bg-nb-black text-white" role="contentinfo">
