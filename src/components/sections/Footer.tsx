@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPin, Phone, Mail, Facebook, Instagram, Twitter, Youtube, ArrowUp, Heart, Shield, Globe, Star } from 'lucide-react';
+import { MapPinIcon, PhoneIcon, MailIcon, FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon, ArrowUpIcon, HeartIcon, ShieldIcon, GlobeIcon, StarIcon } from '@/components/ui/Icons';
 import { cn } from '@/utils/helpers';
 import { categories } from '@/data/categories';
 
@@ -41,21 +41,21 @@ export function Footer() {
               con los mejores comercios, servicios y atractivos turísticos de la región.
             </p>
             <div className="flex items-center gap-2 text-white/60 text-xs">
-              <span aria-hidden="true">❤️</span>
+              <HeartIcon className="w-4 h-4 text-nb-yellow" aria-hidden="true" />
               <span>Hecho en Magallanes</span>
             </div>
             <div className="flex gap-3">
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-none border-2 border-nb-white text-white/70 hover:bg-nb-white hover:text-nb-black transition-all duration-100" aria-label="Facebook">
-                <Facebook className="w-5 h-5" />
+                <FacebookIcon className="w-5 h-5" />
               </a>
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-none border-2 border-nb-white text-white/70 hover:bg-nb-white hover:text-nb-black transition-all duration-100" aria-label="Instagram">
-                <Instagram className="w-5 h-5" />
+                <InstagramIcon className="w-5 h-5" />
               </a>
               <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-none border-2 border-nb-white text-white/70 hover:bg-nb-white hover:text-nb-black transition-all duration-100" aria-label="Twitter/X">
-                <Twitter className="w-5 h-5" />
+                <TwitterIcon className="w-5 h-5" />
               </a>
               <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-none border-2 border-nb-white text-white/70 hover:bg-nb-white hover:text-nb-black transition-all duration-100" aria-label="YouTube">
-                <Youtube className="w-5 h-5" />
+                <YoutubeIcon className="w-5 h-5" />
               </a>
             </div>
           </div>
@@ -91,15 +91,15 @@ export function Footer() {
               <h3 className="font-display font-bold text-white mb-4">Contacto comercial</h3>
               <ul className="space-y-3 text-white/70 text-sm">
                 <li className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 flex-shrink-0 text-nb-blue" aria-hidden="true" />
+                  <MailIcon className="w-5 h-5 flex-shrink-0 text-nb-blue" aria-hidden="true" />
                   <a href="mailto:comercios@patagonalocal.cl" className="hover:text-nb-yellow transition-colors duration-100">comercios@patagonalocal.cl</a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 flex-shrink-0 text-nb-blue" aria-hidden="true" />
+                  <PhoneIcon className="w-5 h-5 flex-shrink-0 text-nb-blue" aria-hidden="true" />
                   <a href="tel:+56612223344" className="hover:text-nb-yellow transition-colors duration-100">+56 61 222 3344</a>
                 </li>
                 <li className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-blue" aria-hidden="true" />
+                  <MapPinIcon className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-blue" aria-hidden="true" />
                   <span>Av. Colón 1240, Of. 501<br />Punta Arenas, Chile</span>
                 </li>
               </ul>
@@ -116,7 +116,7 @@ export function Footer() {
                       className="text-white/70 hover:text-nb-yellow transition-colors duration-100 font-medium flex items-center gap-1"
                     >
                       {link.label}
-                      {link.external && <Globe className="w-3 h-3" aria-hidden="true" />}
+                      {link.external && <GlobeIcon className="w-3 h-3" aria-hidden="true" />}
                     </a>
                   </li>
                 ))}
@@ -137,9 +137,9 @@ export function Footer() {
               <a href="#" className="hover:text-nb-yellow transition-colors duration-100">Accesibilidad</a>
             </div>
             <div className="flex items-center gap-2 text-white/50 text-xs">
-              <Shield className="w-4 h-4" aria-hidden="true" />
+              <ShieldIcon className="w-4 h-4" aria-hidden="true" />
               <span>Sitio seguro HTTPS</span>
-              <Star className="w-4 h-4 text-nb-yellow" aria-hidden="true" />
+              <StarIcon className="w-4 h-4 text-nb-yellow" aria-hidden="true" />
               <span>Portal verificado</span>
             </div>
           </div>
@@ -150,7 +150,7 @@ export function Footer() {
           className="fixed bottom-6 right-6 z-30 w-12 h-12 rounded-none border-2 border-nb-white bg-nb-black text-white flex items-center justify-center nb-shadow-xl hover:bg-nb-white hover:text-nb-black transition-all duration-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-nb-yellow"
           aria-label="Volver al inicio"
         >
-          <ArrowUp className="w-6 h-6" aria-hidden="true" />
+          <ArrowUpIcon className="w-6 h-6" aria-hidden="true" />
         </a>
       </div>
     </footer>

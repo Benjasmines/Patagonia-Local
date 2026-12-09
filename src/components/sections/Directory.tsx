@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useCallback } from 'react';
-import { MapPin, Phone, MessageCircle, Navigation, Star, Award, CheckCircle } from 'lucide-react';
+import { MapPinIcon, PhoneIcon, MessageCircleIcon, NavigationIcon, StarIcon, AwardIcon, CheckCircleIcon, SearchIcon } from '@/components/ui/Icons';
 import { cn, scrollToElement, getStarsArray, getWhatsAppLink, getPhoneLink, getGoogleMapsLink, formatPhone } from '@/utils/helpers';
 import { categories, getCategoryById } from '@/data/categories';
 import { comercios, getFeaturedComercios, searchComercios } from '@/data/comercios';
@@ -55,12 +55,13 @@ export function Directory() {
         <div className="mb-12 flex flex-col md:flex-row gap-4">
           <div className="flex-1 max-w-md">
             <div className="relative">
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-light" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filtrar resultados... (nombre, rubro, tags)"
-                className="input-nb pl-4"
+                className="input-nb pl-12"
                 aria-label="Filtrar comercios"
               />
             </div>
@@ -118,7 +119,9 @@ export function Directory() {
 
         {filteredComercios.length === 0 && (
           <div className="text-center py-20">
-            <span className="text-6xl mb-6" aria-hidden="true">🔍</span>
+            <svg className="w-20 h-20 mx-auto text-text-light mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
             <h3 className="text-2xl font-display font-bold text-text-default mb-3">No se encontraron comercios</h3>
             <p className="text-text-muted mb-8">Intenta con otros términos de búsqueda o selecciona otra categoría.</p>
             <Button variant="outline" onClick={() => { setSearchQuery(''); setActiveCategory('todas'); }} className="btn-nb-lg">
@@ -172,7 +175,7 @@ function ComercioCard({ comercio, index, onClick }: ComercioCardProps) {
           </Badge>
           {comercio.featured && (
             <Badge variant="black" className="text-xs font-bold">
-              <Award className="w-3 h-3 mr-1" aria-hidden="true" />
+              <AwardIcon className="w-3 h-3 mr-1" aria-hidden="true" />
               Destacado
             </Badge>
           )}
@@ -191,7 +194,7 @@ function ComercioCard({ comercio, index, onClick }: ComercioCardProps) {
         </p>
 
         <div className="flex items-center gap-3 text-sm text-text-muted mb-4">
-          <MapPin className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <MapPinIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
           <span className="truncate">{comercio.address.split(',')[0]}</span>
           <span className="text-text-muted">·</span>
           <span className="font-display font-bold">{comercio.neighborhood}</span>
@@ -204,7 +207,7 @@ function ComercioCard({ comercio, index, onClick }: ComercioCardProps) {
             aria-label={`Llamar a ${comercio.name}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <Phone className="w-4 h-4" aria-hidden="true" />
+            <PhoneIcon className="w-4 h-4" aria-hidden="true" />
             <span className="hidden xs:inline">Llamar</span>
           </a>
           <a
@@ -215,7 +218,7 @@ function ComercioCard({ comercio, index, onClick }: ComercioCardProps) {
             aria-label={`WhatsApp a ${comercio.name}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            <MessageCircleIcon className="w-4 h-4" aria-hidden="true" />
             <span className="hidden xs:inline">WhatsApp</span>
           </a>
           <a
@@ -226,7 +229,7 @@ function ComercioCard({ comercio, index, onClick }: ComercioCardProps) {
             aria-label={`Ver en mapa ${comercio.name}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <Navigation className="w-4 h-4" aria-hidden="true" />
+            <NavigationIcon className="w-4 h-4" aria-hidden="true" />
             <span className="hidden xs:inline">Mapa</span>
           </a>
         </div>
@@ -269,12 +272,12 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
           <h3 className="text-2xl font-display font-bold text-text-default mb-3">{comercio.name}</h3>
           <div className="flex items-center gap-4 text-sm text-text-muted mb-4">
             <div className="flex items-center gap-1">
-              <Star className="w-4 h-4 text-nb-yellow fill-current" aria-hidden="true" />
+              <StarIcon className="w-4 h-4 text-nb-yellow fill-current" aria-hidden="true" />
               <span className="font-display font-bold">{comercio.rating.toFixed(1)}</span>
               <span className="text-text-muted">({comercio.reviewCount} reseñas)</span>
             </div>
             <div className="flex items-center gap-1">
-              <MapPin className="w-4 h-4" aria-hidden="true" />
+              <MapPinIcon className="w-4 h-4" aria-hidden="true" />
               <span>{comercio.address}</span>
             </div>
           </div>
@@ -302,16 +305,16 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-6">
             <h4 className="font-display font-bold text-text-default flex items-center gap-2">
-              <Phone className="w-5 h-5 text-nb-blue" aria-hidden="true" />
+              <PhoneIcon className="w-5 h-5 text-nb-blue" aria-hidden="true" />
               Contacto
             </h4>
             <div className="space-y-3">
               <a href={getPhoneLink(comercio.phone)} className="flex items-center gap-3 text-text-default hover:text-nb-blue transition-colors duration-100">
-                <Phone className="w-5 h-5 text-text-muted flex-shrink-0" aria-hidden="true" />
+                <PhoneIcon className="w-5 h-5 text-text-muted flex-shrink-0" aria-hidden="true" />
                 <span>{formatPhone(comercio.phone)}</span>
               </a>
               <a href={getWhatsAppLink(comercio.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-text-default hover:text-nb-green transition-colors duration-100">
-                <MessageCircle className="w-5 h-5 text-nb-green flex-shrink-0" aria-hidden="true" />
+                <MessageCircleIcon className="w-5 h-5 text-nb-green flex-shrink-0" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
               {comercio.email && (
@@ -322,7 +325,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
               )}
               {comercio.website && (
                 <a href={comercio.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-text-default hover:text-nb-blue transition-colors duration-100">
-                  <svg className="w-5 h-5 text-text-muted flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+                  <svg className="w-5 h-5 text-text-muted flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0 3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
                   <span>Sitio web</span>
                 </a>
               )}
@@ -331,7 +334,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
 
           <div className="space-y-6">
             <h4 className="font-display font-bold text-text-default flex items-center gap-2">
-              <Phone className="w-5 h-5 text-nb-blue" aria-hidden="true" />
+              <PhoneIcon className="w-5 h-5 text-nb-blue" aria-hidden="true" />
               Horarios
             </h4>
             <div className="space-y-1 bg-nb-gray nb-border p-4">
@@ -350,7 +353,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
 
         <div className="space-y-6">
           <h4 className="font-display font-bold text-text-default flex items-center gap-2">
-            <Phone className="w-5 h-5 text-nb-blue" aria-hidden="true" />
+            <TruckIcon className="w-5 h-5 text-nb-blue" aria-hidden="true" />
             Servicios y comodidades
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -382,7 +385,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
             className="btn-nb-primary btn-nb-lg flex-1 sm:flex-none justify-center"
             onClick={onClose}
           >
-            <Phone className="w-5 h-5" aria-hidden="true" />
+            <PhoneIcon className="w-5 h-5" aria-hidden="true" />
             Llamar ahora
           </a>
           <a
@@ -391,7 +394,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
             rel="noopener noreferrer"
             className="btn-nb-green btn-nb-lg flex-1 sm:flex-none justify-center"
           >
-            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <MessageCircleIcon className="w-5 h-5" aria-hidden="true" />
             WhatsApp
           </a>
           <a
@@ -400,7 +403,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
             rel="noopener noreferrer"
             className="btn-nb-blue btn-nb-lg flex-1 sm:flex-none justify-center"
           >
-            <Navigation className="w-5 h-5" aria-hidden="true" />
+            <NavigationIcon className="w-5 h-5" aria-hidden="true" />
             Ver en mapa
           </a>
         </div>

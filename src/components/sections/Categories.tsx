@@ -6,16 +6,17 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { getComerciosCountByCategory } from '@/data/comercios';
+import { UtensilsIcon, BedIcon, CompassIcon, ShoppingBagIcon, HeartPulseIcon, WrenchIcon, HammerIcon, BriefcaseIcon, StarIcon } from '@/components/ui/Icons';
 
-const categoryIcons: Record<string, string> = {
-  utensils: '🍽️',
-  bed: '🛏️',
-  compass: '🧭',
-  'shopping-bag': '🛍️',
-  'heart-pulse': '🏥',
-  wrench: '🔧',
-  hammer: '🏗️',
-  briefcase: '💼',
+const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  utensils: UtensilsIcon,
+  bed: BedIcon,
+  compass: CompassIcon,
+  'shopping-bag': ShoppingBagIcon,
+  'heart-pulse': HeartPulseIcon,
+  wrench: WrenchIcon,
+  hammer: HammerIcon,
+  briefcase: BriefcaseIcon,
 };
 
 interface CategoryCardProps {
@@ -27,7 +28,7 @@ interface CategoryCardProps {
 function CategoryCard({ category, index, onClick }: CategoryCardProps) {
   const counts = getComerciosCountByCategory();
   const count = counts[category.id] || category.count;
-  const icon = categoryIcons[category.icon] || '📍';
+  const Icon = categoryIcons[category.icon] || UtensilsIcon;
 
   return (
     <Card
@@ -50,7 +51,7 @@ function CategoryCard({ category, index, onClick }: CategoryCardProps) {
         )}
         style={{ backgroundColor: category.color + '20', color: category.color }}
       >
-        <span className="text-3xl" aria-hidden="true">{icon}</span>
+        <Icon className="w-8 h-8" aria-hidden="true" />
       </div>
 
       <div className="flex-1 flex flex-col">
@@ -66,6 +67,7 @@ function CategoryCard({ category, index, onClick }: CategoryCardProps) {
           </Badge>
           {category.featured && (
             <Badge variant="black" className="text-xs">
+              <StarIcon className="w-3 h-3 mr-1" aria-hidden="true" />
               Destacado
             </Badge>
           )}
@@ -91,7 +93,7 @@ export function Categories() {
           </p>
         </header>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6" role="list" aria-label="Categorías">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6" role="list" aria-label="Categorías de comercios">
           {categories.map((category, index) => (
             <CategoryCard
               key={category.id}

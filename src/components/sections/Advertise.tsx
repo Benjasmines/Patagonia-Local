@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle, Star, Users, BarChart, Megaphone, Shield, MapPin, Globe, Mail, Loader2 } from 'lucide-react';
+import { CheckCircleIcon, StarIcon, UsersIcon, BarChartIcon, MegaphoneIcon, ShieldIcon, MapPinIcon, GlobeIcon, MailIcon, LoaderIcon } from '@/components/ui/Icons';
 import { cn } from '@/utils/helpers';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea, Select } from '@/components/ui/Input';
@@ -70,12 +70,12 @@ const plans = [
 ];
 
 const benefits = [
-  { icon: Users, title: 'Clientes locales y turistas', desc: 'Llega a +50.000 visitantes mensuales que buscan activamente tus servicios.' },
-  { icon: MapPin, title: 'Geolocalización precisa', desc: 'Tu negocio aparece en mapas con navegación directa desde la app.' },
-  { icon: Globe, title: 'Presencia digital completa', desc: 'Ficha optimizada para SEO local. Aparece en Google Maps y búsquedas.' },
-  { icon: BarChart, title: 'Estadísticas reales', desc: 'Panel de métricas: vistas, clics a WhatsApp, llamadas, direcciones solicitadas.' },
-  { icon: Megaphone, title: 'Promoción en redes', desc: 'Plan Destacado: posts mensuales en Instagram/FB del portal (15k+ seguidores).' },
-  { icon: Shield, title: 'Verificación de confianza', desc: 'Sello "Verificado" que aumenta la conversión y credibilidad ante clientes.' },
+  { icon: UsersIcon, title: 'Clientes locales y turistas', desc: 'Llega a +50.000 visitantes mensuales que buscan activamente tus servicios.' },
+  { icon: MapPinIcon, title: 'Geolocalización precisa', desc: 'Tu negocio aparece en mapas con navegación directa desde la app.' },
+  { icon: GlobeIcon, title: 'Presencia digital completa', desc: 'Ficha optimizada para SEO local. Aparece en Google Maps y búsquedas.' },
+  { icon: BarChartIcon, title: 'Estadísticas reales', desc: 'Panel de métricas: vistas, clics a WhatsApp, llamadas, direcciones solicitadas.' },
+  { icon: MegaphoneIcon, title: 'Promoción en redes', desc: 'Plan Destacado: posts mensuales en Instagram/FB del portal (15k+ seguidores).' },
+  { icon: ShieldIcon, title: 'Verificación de confianza', desc: 'Sello "Verificado" que aumenta la conversión y credibilidad ante clientes.' },
 ];
 
 export function Advertise() {
@@ -161,7 +161,7 @@ export function Advertise() {
       <div className="container-nb">
         <header className="section-header-nb">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-none border-2 border-nb-yellow bg-nb-yellow text-nb-black font-display font-bold text-sm mb-6">
-            <span aria-hidden="true">★ </span>
+            <StarIcon className="w-4 h-4" aria-hidden="true" />
             <span>Para comerciantes y emprendedores locales</span>
           </div>
           <h2 id="anunciate-title" className="section-title-nb text-white">Haz crecer tu negocio en el portal</h2>
@@ -204,7 +204,7 @@ export function Advertise() {
                   <ul className="space-y-3 mb-8">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3 text-white/90">
-                        <span aria-hidden="true" className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-yellow nb-border flex items-center justify-center">✓</span>
+                        <CheckCircleIcon className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-yellow" aria-hidden="true" />
                         <span className="text-sm">{feature}</span>
                       </li>
                     ))}
@@ -301,7 +301,7 @@ export function Advertise() {
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+                        <LoaderIcon className="w-5 h-5" aria-hidden="true" />
                         Enviando...
                       </>
                     ) : (
@@ -348,7 +348,7 @@ export function Advertise() {
       >
         <div className="text-center space-y-4">
           <div className="w-16 h-16 rounded-none bg-nb-green flex items-center justify-center mx-auto nb-border">
-            <span className="w-8 h-8 text-white" aria-hidden="true">✓</span>
+            <CheckCircleIcon className="w-8 h-8 text-white" aria-hidden="true" />
           </div>
           <h3 className="text-xl font-display font-bold text-text-default">Gracias por confiar en nosotros</h3>
           <p className="text-text-muted">
@@ -358,10 +358,10 @@ export function Advertise() {
           <div className="bg-nb-gray nb-border p-4 text-left space-y-2">
             <p className="text-sm font-display font-bold text-text-default">Próximos pasos:</p>
             <ul className="space-y-1 text-sm text-text-muted">
-              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Revisión de tu información</li>
-              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Llamada de bienvenida (15 min)</li>
-              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Activación de tu ficha</li>
-              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Acceso a panel de estadísticas</li>
+              <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-nb-green" aria-hidden="true" /> Revisión de tu información</li>
+              <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-nb-green" aria-hidden="true" /> Llamada de bienvenida (15 min)</li>
+              <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-nb-green" aria-hidden="true" /> Activación de tu ficha</li>
+              <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-nb-green" aria-hidden="true" /> Acceso a panel de estadísticas</li>
             </ul>
           </div>
           <Button variant="primary" onClick={() => setShowSuccessModal(false)} className="btn-nb-full btn-nb-lg">
