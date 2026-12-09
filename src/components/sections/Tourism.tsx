@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MapPin, Clock, AlertTriangle, Star, Heart, Camera, TreePine, Building, Mountain, Anchor, Sun, Cloud, CloudRain, CloudSnow } from 'lucide-react';
+import { MapPin, Clock, AlertTriangle, Star, Camera, Anchor } from 'lucide-react';
 import { cn, scrollToElement } from '@/utils/helpers';
 import { atractivos, getFeaturedAtractivos } from '@/data/turismo';
 import { Card } from '@/components/ui/Card';
@@ -9,12 +9,12 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 
-const categoryLabels: Record<string, { label: string; icon: React.ComponentType<{ className?: string }>; color: string }> = {
-  naturaleza: { label: 'Naturaleza', icon: TreePine, color: '#00CC66' },
-  historia: { label: 'Historia', icon: Building, color: '#FF6600' },
-  cultura: { label: 'Cultura', icon: Heart, color: '#FF0099' },
-  aventura: { label: 'Aventura', icon: Mountain, color: '#FF3333' },
-  ciudad: { label: 'Ciudad', icon: Anchor, color: '#0066FF' },
+const categoryLabels: Record<string, { label: string; icon: string; color: string }> = {
+  naturaleza: { label: 'Naturaleza', icon: '🌲', color: '#00CC66' },
+  historia: { label: 'Historia', icon: '🏛️', color: '#FF6600' },
+  cultura: { label: 'Cultura', icon: '❤️', color: '#FF0099' },
+  aventura: { label: 'Aventura', icon: '⛰️', color: '#FF3333' },
+  ciudad: { label: 'Ciudad', icon: '🏙️', color: '#0066FF' },
 };
 
 const difficultyLabels = {
@@ -30,14 +30,6 @@ const priceLabels = {
   alto: { label: 'Alto', color: '#FF3333' },
 };
 
-const weatherIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  sun: Sun,
-  cloud: Cloud,
-  'cloud-rain': CloudRain,
-  'cloud-snow': CloudSnow,
-  'cloud-sun': Sun,
-};
-
 interface AtractivoCardProps {
   atractivo: typeof atractivos[0];
   index: number;
@@ -45,10 +37,9 @@ interface AtractivoCardProps {
 }
 
 function AtractivoCard({ atractivo, index, onClick }: AtractivoCardProps) {
-  const catInfo = categoryLabels[atractivo.category] || { label: 'Otros', icon: MapPin, color: '#666666' };
+  const catInfo = categoryLabels[atractivo.category] || { label: 'Otros', icon: '📍', color: '#666666' };
   const diffInfo = difficultyLabels[atractivo.difficulty] || { label: 'Fácil', color: '#00CC66' };
-  const priceInfo = priceLabels[atractivo.priceRange] || { label: 'Gratis', color: '#0066FF' };
-  const CatIcon = catInfo.icon || MapPin;
+  const priceInfo = priceLabels[atractivo.priceRange] || { label: 'Gratis', color: '#00CC66' };
 
   return (
     <Card
@@ -61,18 +52,10 @@ function AtractivoCard({ atractivo, index, onClick }: AtractivoCardProps) {
       role="button"
       aria-label={`Ver detalles de ${atractivo.name}: ${atractivo.shortDescription}`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <img
-          src={atractivo.images[0]}
-          alt={atractivo.name}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+      <div className="p-6 h-full flex flex-col">
+        <div className="flex flex-wrap gap-2 mb-4">
           <Badge variant="yellow" style={{ backgroundColor: catInfo?.color, color: '#FFFFFF' }}>
-            <CatIcon className="w-3 h-3 mr-1" aria-hidden="true" />
-            {catInfo?.label}
+            <span aria-hidden="true">{catInfo?.icon} </span>{catInfo?.label}
           </Badge>
           <Badge variant="orange" style={{ backgroundColor: diffInfo.color, color: '#FFFFFF' }}>
             {diffInfo.label}
@@ -82,14 +65,11 @@ function AtractivoCard({ atractivo, index, onClick }: AtractivoCardProps) {
           </Badge>
           {atractivo.featured && (
             <Badge variant="black" className="text-xs">
-              <Star className="w-3 h-3 mr-1 fill-current" aria-hidden="true" />
-              Imperdible
+              <span aria-hidden="true">★ </span>Imperdible
             </Badge>
           )}
         </div>
-      </div>
 
-      <div className="p-6 flex-1 flex flex-col">
         <h3 className="text-xl font-display font-bold text-text-default mb-3 group-hover:text-nb-blue transition-colors duration-100 line-clamp-1">
           {atractivo.name}
         </h3>
@@ -129,10 +109,9 @@ interface AtractivoModalProps {
 function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
   if (!atractivo) return null;
 
-  const catInfo = categoryLabels[atractivo.category];
-  const diffInfo = difficultyLabels[atractivo.difficulty];
-  const priceInfo = priceLabels[atractivo.priceRange];
-  const CatIcon = catInfo?.icon || MapPin;
+  const catInfo = categoryLabels[atractivo.category] || { label: 'Otros', icon: '📍', color: '#666666' };
+  const diffInfo = difficultyLabels[atractivo.difficulty] || { label: 'Fácil', color: '#00CC66' };
+  const priceInfo = priceLabels[atractivo.priceRange] || { label: 'Gratis', color: '#00CC66' };
 
   return (
     <Modal
@@ -144,16 +123,10 @@ function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
       closeOnEscape={true}
     >
       <div className="space-y-8 max-h-[85vh] overflow-y-auto">
-        <div className="aspect-[16/9] rounded-none overflow-hidden relative nb-border">
-          <img
-            src={atractivo.images[0]}
-            alt={atractivo.name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+        <div className="p-6 bg-nb-gray nb-border">
+          <div className="flex flex-wrap gap-2 mb-4">
             <Badge variant="yellow" style={{ backgroundColor: catInfo?.color, color: '#FFFFFF' }}>
-              <CatIcon className="w-3 h-3 mr-1" aria-hidden="true" />
-              {catInfo?.label}
+              <span aria-hidden="true">{catInfo?.icon} </span>{catInfo?.label}
             </Badge>
             <Badge variant="orange" style={{ backgroundColor: diffInfo.color, color: '#FFFFFF' }}>
               {diffInfo.label}
@@ -163,20 +136,17 @@ function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
             </Badge>
             {atractivo.featured && (
               <Badge variant="black" className="text-xs">
-                <Star className="w-3 h-3 mr-1 fill-current" aria-hidden="true" />
-                Imperdible
+                <span aria-hidden="true">★ </span>Imperdible
               </Badge>
             )}
           </div>
+
+          <h3 className="text-2xl font-display font-bold text-text-default mb-4">{atractivo.name}</h3>
+          <p className="text-text-muted leading-relaxed">{atractivo.description}</p>
         </div>
 
-        <div className="grid-nb-2 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-8">
-            <div>
-              <h3 className="text-2xl font-display font-bold text-text-default mb-4">Descripción</h3>
-              <p className="text-text-muted leading-relaxed">{atractivo.description}</p>
-            </div>
-
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="space-y-8">
             <div>
               <h3 className="text-2xl font-display font-bold text-text-default mb-4 flex items-center gap-2">
                 <Camera className="w-6 h-6 text-nb-blue" aria-hidden="true" />
@@ -186,7 +156,7 @@ function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
                 {atractivo.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-3 text-text-muted">
                     <span className="w-6 h-6 flex-shrink-0 mt-0.5 text-nb-yellow nb-border flex items-center justify-center">
-                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                      <span aria-hidden="true">✓</span>
                     </span>
                     <span>{highlight}</span>
                   </li>
@@ -203,7 +173,7 @@ function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
                 {atractivo.tips.map((tip) => (
                   <li key={tip} className="flex items-start gap-3 text-text-muted">
                     <span className="w-6 h-6 flex-shrink-0 mt-0.5 text-nb-orange nb-border flex items-center justify-center">
-                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+                      <span aria-hidden="true">⚠</span>
                     </span>
                     <span>{tip}</span>
                   </li>
@@ -268,7 +238,7 @@ function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <span className="w-12 h-12 rounded-none bg-white nb-border flex items-center justify-center text-nb-orange">
-                    <Sun className="w-6 h-6" aria-hidden="true" />
+                    <span aria-hidden="true">☀️</span>
                   </span>
                   <div>
                     <p className="text-text-muted">Mejor época</p>
@@ -286,7 +256,7 @@ function AtractivoModal({ atractivo, isOpen, onClose }: AtractivoModalProps) {
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <span className="w-12 h-12 rounded-none bg-white nb-border flex items-center justify-center text-nb-red">
-                    <Heart className="w-6 h-6" aria-hidden="true" />
+                    <span aria-hidden="true">💰</span>
                   </span>
                   <div>
                     <p className="text-text-muted">Costo estimado</p>
@@ -360,7 +330,7 @@ export function Tourism() {
           </p>
         </header>
 
-        <div className="grid-nb-4" role="list" aria-label="Atractivos turísticos destacados">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" role="list" aria-label="Atractivos turísticos destacados">
           {featuredAtractivos.map((atractivo, index) => (
             <AtractivoCard
               key={atractivo.id}
@@ -373,7 +343,7 @@ export function Tourism() {
 
         <div className="mt-16">
           <h3 className="text-2xl font-display font-bold text-text-default text-center mb-10">Más atractivos para explorar</h3>
-          <div className="grid-nb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {atractivos.filter(a => !a.featured).map((atractivo, index) => (
               <AtractivoCard
                 key={atractivo.id}

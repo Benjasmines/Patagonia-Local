@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle, Star, Users, BarChart, Megaphone, Shield, MapPin, Globe, Mail, Phone, MessageCircle, Loader2 } from 'lucide-react';
+import { CheckCircle, Star, Users, BarChart, Megaphone, Shield, MapPin, Globe, Mail, Loader2 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea, Select } from '@/components/ui/Input';
@@ -157,11 +157,11 @@ export function Advertise() {
   };
 
   return (
-    <section id="anunciate" className="section-nb bg-nb-black text-white noise-overlay" aria-labelledby="anunciate-title">
+    <section id="anunciate" className="section-nb bg-nb-black text-white" aria-labelledby="anunciate-title">
       <div className="container-nb">
         <header className="section-header-nb">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-none border-2 border-nb-yellow bg-nb-yellow text-nb-black font-display font-bold text-sm mb-6">
-            <Star className="w-4 h-4" aria-hidden="true" />
+            <span aria-hidden="true">★ </span>
             <span>Para comerciantes y emprendedores locales</span>
           </div>
           <h2 id="anunciate-title" className="section-title-nb text-white">Haz crecer tu negocio en el portal</h2>
@@ -171,7 +171,7 @@ export function Advertise() {
           </p>
         </header>
 
-        <div className="grid-nb-2 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="space-y-10">
             <h3 className="text-2xl font-display font-bold">Elige tu plan</h3>
             <div className="grid grid-cols-1 gap-6">
@@ -204,7 +204,7 @@ export function Advertise() {
                   <ul className="space-y-3 mb-8">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3 text-white/90">
-                        <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-yellow" aria-hidden="true" />
+                        <span aria-hidden="true" className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-yellow nb-border flex items-center justify-center">✓</span>
                         <span className="text-sm">{feature}</span>
                       </li>
                     ))}
@@ -249,7 +249,7 @@ export function Advertise() {
                     aria-required="true"
                   />
                   
-                  <div className="grid-nb-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Input
                       label="Teléfono fijo/móvil *"
                       type="tel"
@@ -326,7 +326,7 @@ export function Advertise() {
 
         <div className="mt-20">
           <h3 className="text-2xl font-display font-bold text-center mb-12">¿Por qué anunciar en Patagonia Local?</h3>
-          <div className="grid-nb-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((benefit, index) => (
               <Card key={index} variant="default" padding="lg" className="bg-nb-gray border-nb-white h-full">
                 <div className="w-14 h-14 rounded-none bg-nb-yellow/20 flex items-center justify-center mb-4">
@@ -348,7 +348,7 @@ export function Advertise() {
       >
         <div className="text-center space-y-4">
           <div className="w-16 h-16 rounded-none bg-nb-green flex items-center justify-center mx-auto nb-border">
-            <CheckCircle className="w-8 h-8 text-white" aria-hidden="true" />
+            <span className="w-8 h-8 text-white" aria-hidden="true">✓</span>
           </div>
           <h3 className="text-xl font-display font-bold text-text-default">Gracias por confiar en nosotros</h3>
           <p className="text-text-muted">
@@ -358,10 +358,10 @@ export function Advertise() {
           <div className="bg-nb-gray nb-border p-4 text-left space-y-2">
             <p className="text-sm font-display font-bold text-text-default">Próximos pasos:</p>
             <ul className="space-y-1 text-sm text-text-muted">
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Revisión de tu información</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Llamada de bienvenida (15 min)</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Activación de tu ficha</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Acceso a panel de estadísticas</li>
+              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Revisión de tu información</li>
+              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Llamada de bienvenida (15 min)</li>
+              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Activación de tu ficha</li>
+              <li className="flex items-center gap-2"><span aria-hidden="true" className="w-4 h-4 text-nb-green nb-border flex items-center justify-center">✓</span> Acceso a panel de estadísticas</li>
             </ul>
           </div>
           <Button variant="primary" onClick={() => setShowSuccessModal(false)} className="btn-nb-full btn-nb-lg">

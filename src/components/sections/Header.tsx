@@ -62,16 +62,12 @@ export function Header() {
       )}
     >
       <nav className="container-nb" aria-label="Navegación principal">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-14 md:h-16">
           <NavLink
             href="#inicio"
             label={
               <>
-                <svg className="w-8 h-8 text-nb-black" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <rect x="2" y="2" width="28" height="28" stroke="currentColor" strokeWidth="3" rx="0"/>
-                  <path d="M16 6v20M6 16h20" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-                  <circle cx="16" cy="16" r="5" fill="currentColor"/>
-                </svg>
+                <span aria-hidden="true" className="text-2xl mr-2">🧭</span>
                 <span className="hidden sm:block">Patagonia Local</span>
                 <span className="sm:hidden">PL</span>
               </>
@@ -81,7 +77,7 @@ export function Header() {
             aria-label="Patagonia Local - Inicio"
           />
 
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <NavLink
                 key={link.href}
@@ -94,17 +90,17 @@ export function Header() {
 
           <div className="hidden md:flex items-center gap-3">
             <Button variant="outline" size="sm" onClick={() => handleNavClick('#anunciate')}>
-              <MapPin className="w-4 h-4" />
+              <MapPin className="w-4 h-4" aria-hidden="true" />
               <span>Mi ubicación</span>
             </Button>
             <Button variant="yellow" size="md" onClick={() => handleNavClick('#anunciate')}>
-              <Building2 className="w-4 h-4" />
+              <Building2 className="w-4 h-4" aria-hidden="true" />
               Publica tu Negocio
             </Button>
           </div>
 
           <button
-            className="md:hidden p-3 rounded-none border-2 border-nb-black text-text-muted hover:bg-nb-black hover:text-nb-white transition-all duration-100"
+            className="md:hidden p-3 rounded-none border-2 border-nb-black text-text-muted hover:bg-nb-black hover:text-white transition-all duration-100"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -134,11 +130,11 @@ export function Header() {
             ))}
             <div className="pt-4 border-t-2 border-nb-black flex flex-col gap-3">
               <Button variant="outline" className="w-full justify-start" onClick={() => handleNavClick('#anunciate')}>
-                <MapPin className="w-4 h-4" />
+                <MapPin className="w-4 h-4" aria-hidden="true" />
                 Mi ubicación
               </Button>
               <Button variant="yellow" className="w-full justify-start" onClick={() => handleNavClick('#anunciate')}>
-                <Building2 className="w-4 h-4" />
+                <Building2 className="w-4 h-4" aria-hidden="true" />
                 Publica tu Negocio
               </Button>
             </div>

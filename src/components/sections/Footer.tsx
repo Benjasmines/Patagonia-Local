@@ -1,7 +1,7 @@
 'use client';
 
 import { MapPin, Phone, Mail, Facebook, Instagram, Twitter, Youtube, ArrowUp, Heart, Shield, Globe, Star } from 'lucide-react';
-import { cn, getCurrentYear } from '@/utils/helpers';
+import { cn } from '@/utils/helpers';
 import { categories } from '@/data/categories';
 
 const footerLinks = {
@@ -29,15 +29,11 @@ export function Footer() {
 
   return (
     <footer className="bg-nb-black text-white" role="contentinfo">
-      <div className="container-nb py-16 lg:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
-          <div className="lg:col-span-1 space-y-6">
+      <div className="container-nb py-12 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10">
+          <div className="lg:col-span-1 space-y-5">
             <div className="flex items-center gap-2">
-              <svg className="w-8 h-8 text-nb-yellow" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="28" height="28" stroke="currentColor" strokeWidth="3" rx="0"/>
-                <path d="M16 6v20M6 16h20" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-                <circle cx="16" cy="16" r="5" fill="currentColor"/>
-              </svg>
+              <span className="text-3xl" aria-hidden="true">🧭</span>
               <span className="font-display font-bold text-xl">Patagonia Local</span>
             </div>
             <p className="text-white/70 text-sm leading-relaxed">
@@ -45,7 +41,7 @@ export function Footer() {
               con los mejores comercios, servicios y atractivos turísticos de la región.
             </p>
             <div className="flex items-center gap-2 text-white/60 text-xs">
-              <Heart className="w-4 h-4 text-nb-yellow" aria-hidden="true" />
+              <span aria-hidden="true">❤️</span>
               <span>Hecho en Magallanes</span>
             </div>
             <div className="flex gap-3">
@@ -90,10 +86,10 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             <div>
               <h3 className="font-display font-bold text-white mb-4">Contacto comercial</h3>
-              <ul className="space-y-4 text-white/70 text-sm">
+              <ul className="space-y-3 text-white/70 text-sm">
                 <li className="flex items-center gap-3">
                   <Mail className="w-5 h-5 flex-shrink-0 text-nb-blue" aria-hidden="true" />
                   <a href="mailto:comercios@patagonalocal.cl" className="hover:text-nb-yellow transition-colors duration-100">comercios@patagonalocal.cl</a>
@@ -132,7 +128,7 @@ export function Footer() {
         <div className="pt-8 border-t-2 border-nb-white/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/50 text-sm">
-              © {currentYear} Patagonia Local. Todos los derechos reservados.
+              © 2024 Patagonia Local. Todos los derechos reservados.
             </p>
             <div className="flex items-center gap-6 text-white/50 text-sm">
               <a href="#" className="hover:text-nb-yellow transition-colors duration-100">Términos de uso</a>
