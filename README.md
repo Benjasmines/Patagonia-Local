@@ -58,41 +58,6 @@ npm run build
 npm run preview
 ```
 
-## 🌐 Despliegue en Cloudflare Pages
-
-### Opción 1: Conectar repositorio (Recomendado)
-
-1. Push a GitHub/GitLab
-2. En Cloudflare Dashboard > Pages > "Create a project"
-3. Conecta tu repositorio
-4. Configuración de build:
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-   - **Root directory**: `/` (o subdirectorio si está en monorepo)
-5. Variables de entorno (opcional):
-   - `CONTACT_EMAIL`: Email para notificaciones de formulario
-   - `CONTACT_WEBHOOK_URL`: Webhook Slack/Discord
-   - `TURNSITE_SECRET`: API Key de Resend (para emails)
-6. Deploy!
-
-### Opción 2: Wrangler CLI
-
-```bash
-# Login
-npx wrangler login
-
-# Deploy directo
-npm run build && npx wrangler pages deploy dist --project-name=patagonia-local
-```
-
-### Configuración `wrangler.toml`
-
-El archivo incluye:
-- `pages_build_output_dir = "dist"`
-- Headers de caché óptimos (`/assets/*`, `/_astro/*` → 1 año)
-- Headers de seguridad (CSP, X-Frame-Options, etc.)
-- Redirecciones SPA en `_redirects`
-
 ## 📊 Datos y Contenido
 
 Los datos se gestionan en `src/data/` como archivos TypeScript tipados:
