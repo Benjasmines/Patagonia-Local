@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 const navLinks = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#directorio', label: 'Directorio' },
-  { href: '#turismo', label: 'Turismo y Panoramas' },
+  { href: '#turismo', label: 'Turismo' },
   { href: '#datos-utiles', label: 'Datos Útiles' },
   { href: '#anunciate', label: 'Anúnciate' },
 ];
@@ -22,7 +22,7 @@ function NavLink({ href, label, className, onClick }: {
   return (
     <a
       href={href}
-      className={className}
+      className={cn('font-display font-bold text-sm uppercase tracking-wide text-text-default hover:text-nb-blue transition-colors duration-100', className)}
       onClick={(e) => {
         e.preventDefault();
         onClick();
@@ -55,57 +55,56 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-40 transition-all duration-normal',
+        'fixed top-0 left-0 right-0 z-40 transition-all duration-100',
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-card border-b border-surface-border'
-          : 'bg-transparent'
+          ? 'bg-white border-b-4 border-nb-black nb-shadow-lg'
+          : 'bg-white/95 backdrop-blur-sm'
       )}
     >
-      <nav className="container-custom" aria-label="Navegación principal">
+      <nav className="container-nb" aria-label="Navegación principal">
         <div className="flex items-center justify-between h-16 md:h-20">
           <NavLink
             href="#inicio"
             label={
               <>
-                <svg className="w-8 h-8 text-accent-turquoise" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="2" opacity="0.2"/>
-                  <path d="M16 6v20M6 16h20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
-                  <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                <svg className="w-8 h-8 text-nb-black" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="28" height="28" stroke="currentColor" strokeWidth="3" rx="0"/>
+                  <path d="M16 6v20M6 16h20" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                  <circle cx="16" cy="16" r="5" fill="currentColor"/>
                 </svg>
                 <span className="hidden sm:block">Patagonia Local</span>
                 <span className="sm:hidden">PL</span>
               </>
             }
-            className="flex items-center gap-2 text-primary-default font-display font-bold text-xl md:text-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-turquoise rounded-lg"
+            className="flex items-center gap-2 font-display font-bold text-xl md:text-2xl"
             onClick={() => handleNavClick('#inicio')}
             aria-label="Patagonia Local - Inicio"
           />
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <NavLink
                 key={link.href}
                 href={link.href}
                 label={link.label}
-                className="text-sm font-medium text-text-muted hover:text-primary-default transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-turquoise rounded-lg px-2 py-1"
                 onClick={() => handleNavClick(link.href)}
               />
             ))}
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm" onClick={() => handleNavClick('#anunciate')}>
+            <Button variant="outline" size="sm" onClick={() => handleNavClick('#anunciate')}>
               <MapPin className="w-4 h-4" />
               <span>Mi ubicación</span>
             </Button>
-            <Button variant="accent" size="md" onClick={() => handleNavClick('#anunciate')}>
+            <Button variant="yellow" size="md" onClick={() => handleNavClick('#anunciate')}>
               <Building2 className="w-4 h-4" />
               Publica tu Negocio
             </Button>
           </div>
 
           <button
-            className="md:hidden p-2 rounded-xl text-text-muted hover:text-text-default hover:bg-surface-muted transition-colors"
+            className="md:hidden p-3 rounded-none border-2 border-nb-black text-text-muted hover:bg-nb-black hover:text-nb-white transition-all duration-100"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -118,27 +117,27 @@ export function Header() {
         <div
           id="mobile-menu"
           className={cn(
-            'md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-surface-border bg-white',
+            'md:hidden overflow-hidden transition-all duration-200 border-t-4 border-nb-black bg-white nb-shadow-lg',
             isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
           )}
           aria-hidden={!isMobileMenuOpen}
         >
-          <div className="py-4 space-y-2 px-2">
+          <div className="py-6 space-y-4 px-2">
             {navLinks.map((link) => (
               <NavLink
                 key={link.href}
                 href={link.href}
                 label={link.label}
-                className="block px-4 py-3 rounded-xl text-base font-medium text-text-default hover:bg-surface-muted hover:text-primary-default transition-colors"
+                className="block px-4 py-4 rounded-none text-base font-display font-bold uppercase tracking-wide"
                 onClick={() => handleNavClick(link.href)}
               />
             ))}
-            <div className="pt-4 border-t border-surface-border flex flex-col gap-3">
+            <div className="pt-4 border-t-2 border-nb-black flex flex-col gap-3">
               <Button variant="outline" className="w-full justify-start" onClick={() => handleNavClick('#anunciate')}>
                 <MapPin className="w-4 h-4" />
                 Mi ubicación
               </Button>
-              <Button variant="accent" className="w-full justify-start" onClick={() => handleNavClick('#anunciate')}>
+              <Button variant="yellow" className="w-full justify-start" onClick={() => handleNavClick('#anunciate')}>
                 <Building2 className="w-4 h-4" />
                 Publica tu Negocio
               </Button>

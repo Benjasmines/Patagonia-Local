@@ -67,36 +67,27 @@ export function Modal({
   return (
     <Fragment>
       <div
-        className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm animate-fade-in"
+        className="modal-overlay animate-nb-fade"
         onClick={closeOnOverlayClick ? onClose : undefined}
         aria-hidden="true"
       />
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-slide-up"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={title ? 'modal-title' : undefined}
-        aria-describedby={description ? 'modal-description' : undefined}
-      >
+      <div className="modal-nb animate-nb-pop">
         <div
           ref={modalRef}
           tabIndex={-1}
-          className={cn(
-            'w-full bg-surface-default rounded-2xl shadow-modal overflow-hidden',
-            sizeClasses[size]
-          )}
+          className={cn('modal-content-nb', sizeClasses[size])}
           onClick={(e) => e.stopPropagation()}
         >
           {(title || showCloseButton) && (
-            <div className="flex items-start justify-between p-6 border-b border-surface-border">
+            <div className="flex items-start justify-between gap-4 mb-6">
               <div>
                 {title && (
-                  <h2 id="modal-title" className="text-xl font-semibold text-text-default">
+                  <h2 className="text-2xl font-display font-bold text-text-default mb-2">
                     {title}
                   </h2>
                 )}
                 {description && (
-                  <p id="modal-description" className="mt-1 text-sm text-text-muted">
+                  <p className="text-text-muted">
                     {description}
                   </p>
                 )}
@@ -104,15 +95,15 @@ export function Modal({
               {showCloseButton && (
                 <button
                   onClick={onClose}
-                  className="p-2 rounded-xl text-text-muted hover:text-text-default hover:bg-surface-muted transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-turquoise"
+                  className="p-2 rounded-none border-2 border-nb-black text-text-muted hover:bg-nb-black hover:text-nb-white transition-all duration-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-nb-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                   aria-label="Cerrar modal"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-6 h-6" />
                 </button>
               )}
             </div>
           )}
-          <div className="p-6 max-h-[70vh] overflow-y-auto">
+          <div className="max-h-[60vh] overflow-y-auto">
             {children}
           </div>
         </div>
@@ -146,15 +137,16 @@ export function ConfirmModal({
 }: ConfirmModalProps) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
-      <p className="text-text-muted mb-6">{message}</p>
+      <p className="text-text-muted mb-8">{message}</p>
       <div className="flex justify-end gap-3">
-        <Button variant="ghost" onClick={onClose} disabled={loading}>
+        <Button variant="outline" onClick={onClose} disabled={loading} className="btn-nb-sm">
           {cancelText}
         </Button>
         <Button
-          variant={variant === 'danger' ? 'primary' : 'primary'}
+          variant={variant === 'danger' ? 'red' : 'primary'}
           onClick={onConfirm}
           loading={loading}
+          className="btn-nb-sm"
         >
           {confirmText}
         </Button>

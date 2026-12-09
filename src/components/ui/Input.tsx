@@ -18,13 +18,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-text-default mb-1.5">
+          <label htmlFor={inputId} className="label-nb">
             {label}
           </label>
         )}
         <div className="relative">
           {iconLeft && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-text-light pointer-events-none">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-text-light pointer-events-none">
               {iconLeft}
             </div>
           )}
@@ -32,12 +32,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'w-full px-4 py-3 rounded-xl border bg-surface-default text-text-default placeholder-text-light transition-all duration-fast focus:ring-2 focus:ring-accent-turquoise/20 focus:outline-none',
-              iconLeft && 'pl-10',
-              iconRight && 'pr-10',
-              error
-                ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
-                : 'border-surface-border focus:border-accent-turquoise',
+              'input-nb',
+              iconLeft && 'pl-12',
+              iconRight && 'pr-12',
+              error && 'input-nb-error',
               className
             )}
             aria-invalid={error ? 'true' : 'false'}
@@ -45,18 +43,18 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
           {iconRight && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-text-light pointer-events-none">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-text-light pointer-events-none">
               {iconRight}
             </div>
           )}
         </div>
         {error && (
-          <p id={`${inputId}-error`} className="mt-1.5 text-sm text-red-500" role="alert">
+          <p id={`${inputId}-error`} className="mt-2 text-sm text-nb-red font-medium" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${inputId}-helper`} className="mt-1.5 text-sm text-text-light">
+          <p id={`${inputId}-helper`} className="mt-2 text-sm text-text-light">
             {helperText}
           </p>
         )}
@@ -80,7 +78,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={textareaId} className="block text-sm font-medium text-text-default mb-1.5">
+          <label htmlFor={textareaId} className="label-nb">
             {label}
           </label>
         )}
@@ -88,10 +86,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={textareaId}
           className={cn(
-            'w-full px-4 py-3 rounded-xl border bg-surface-default text-text-default placeholder-text-light transition-all duration-fast focus:ring-2 focus:ring-accent-turquoise/20 focus:outline-none resize-y min-h-[100px]',
-            error
-              ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
-              : 'border-surface-border focus:border-accent-turquoise',
+            'textarea-nb',
+            error ? 'input-nb-error' : '',
             className
           )}
           aria-invalid={error ? 'true' : 'false'}
@@ -99,12 +95,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error && (
-          <p id={`${textareaId}-error`} className="mt-1.5 text-sm text-red-500" role="alert">
+          <p id={`${textareaId}-error`} className="mt-2 text-sm text-nb-red font-medium" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${textareaId}-helper`} className="mt-1.5 text-sm text-text-light">
+          <p id={`${textareaId}-helper`} className="mt-2 text-sm text-text-light">
             {helperText}
           </p>
         )}
@@ -130,7 +126,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={selectId} className="block text-sm font-medium text-text-default mb-1.5">
+          <label htmlFor={selectId} className="label-nb">
             {label}
           </label>
         )}
@@ -138,11 +134,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={selectId}
           className={cn(
-            'w-full px-4 py-3 rounded-xl border bg-surface-default text-text-default transition-all duration-fast focus:ring-2 focus:ring-accent-turquoise/20 focus:outline-none appearance-none bg-no-repeat bg-right-3 bg-center',
-            'bg-[url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke-width=\'1.5\' stroke=\'%2364748b\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' d=\'m19.5 8.25-7.5 7.5-7.5-7.5\'/%3E%3C/svg%3E")]',
-            error
-              ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
-              : 'border-surface-border focus:border-accent-turquoise',
+            'select-nb',
+            error ? 'input-nb-error' : '',
             className
           )}
           aria-invalid={error ? 'true' : 'false'}
@@ -161,12 +154,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ))}
         </select>
         {error && (
-          <p id={`${selectId}-error`} className="mt-1.5 text-sm text-red-500" role="alert">
+          <p id={`${selectId}-error`} className="mt-2 text-sm text-nb-red font-medium" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${selectId}-helper`} className="mt-1.5 text-sm text-text-light">
+          <p id={`${selectId}-helper`} className="mt-2 text-sm text-text-light">
             {helperText}
           </p>
         )}

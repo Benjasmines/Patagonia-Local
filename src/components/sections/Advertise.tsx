@@ -5,9 +5,9 @@ import { CheckCircle, Star, Users, BarChart, Megaphone, Shield, MapPin, Globe, M
 import { cn } from '@/utils/helpers';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea, Select } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
-import { Modal } from '@/components/ui/Modal';
 import { categories } from '@/data/categories';
 
 interface FormData {
@@ -64,7 +64,7 @@ const plans = [
       'Publicación en redes sociales del portal',
     ],
     cta: 'Quiero destacar mi negocio',
-    variant: 'accent' as const,
+    variant: 'yellow' as const,
     popular: true,
   },
 ];
@@ -157,75 +157,75 @@ export function Advertise() {
   };
 
   return (
-    <section id="anunciate" className="section bg-primary-default text-white" aria-labelledby="anunciate-title">
-      <div className="container-custom">
-        <header className="section-header">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-accent-amber text-sm font-medium mb-6">
+    <section id="anunciate" className="section-nb bg-nb-black text-white noise-overlay" aria-labelledby="anunciate-title">
+      <div className="container-nb">
+        <header className="section-header-nb">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-none border-2 border-nb-yellow bg-nb-yellow text-nb-black font-display font-bold text-sm mb-6">
             <Star className="w-4 h-4" aria-hidden="true" />
             <span>Para comerciantes y emprendedores locales</span>
           </div>
-          <h2 id="anunciate-title" className="section-title text-white">Haz crecer tu negocio en el portal</h2>
-           <p className="section-subtitle text-white/80 max-w-3xl mx-auto">
-             Únete a +470 comercios que ya confían en Patagonia Local para conectar con clientes locales y turistas.
-             Plan gratuito para siempre. Destaca tu negocio desde $29.990/mes.
-           </p>
+          <h2 id="anunciate-title" className="section-title-nb text-white">Haz crecer tu negocio en el portal</h2>
+          <p className="section-subtitle-nb text-white/80 max-w-3xl mx-auto">
+            Únete a +470 comercios que ya confían en Patagonia Local para conectar con clientes locales y turistas.
+            Plan gratuito para siempre. Destaca tu negocio desde $29.990/mes.
+          </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-8">
-            <h3 className="text-2xl font-bold">Elige tu plan</h3>
+        <div className="grid-nb-2 lg:grid-cols-2 gap-12 items-start">
+          <div className="space-y-10">
+            <h3 className="text-2xl font-display font-bold">Elige tu plan</h3>
             <div className="grid grid-cols-1 gap-6">
               {plans.map((plan) => (
-                <div
+                <Card
                   key={plan.name}
+                  variant={plan.popular ? 'colored' : 'default'}
+                  padding="lg"
                   className={cn(
-                    'relative rounded-2xl p-6 border transition-all duration-normal',
-                    plan.popular
-                      ? 'border-accent-amber bg-white/5 shadow-lg shadow-accent-amber/10'
-                      : 'border-white/10 bg-white/5 hover:border-white/20'
+                    'relative border-4 border-nb-white',
+                    plan.popular ? 'border-nb-yellow nb-shadow-xl' : 'hover:border-nb-yellow transition-colors duration-100'
                   )}
+                  accentColor={plan.popular ? '#FFE600' : undefined}
                 >
                   {plan.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <Badge variant="featured" className="text-xs px-3 py-1">
+                      <Badge variant="black" className="text-xs px-3 py-1">
                         Más popular
                       </Badge>
                     </div>
                   )}
-                  <div className="mb-6">
-                    <h4 className="text-xl font-bold text-white mb-1">{plan.name}</h4>
+                  <div className="mb-8">
+                    <h4 className="text-xl font-display font-bold text-white mb-2">{plan.name}</h4>
                     <p className="text-white/60 text-sm">{plan.subtitle}</p>
-                    <div className="flex items-baseline gap-1 mt-2">
-                      <span className="text-4xl font-bold text-white">{plan.price}</span>
+                    <div className="flex items-baseline gap-1 mt-3">
+                      <span className="text-4xl font-display font-bold text-white">{plan.price}</span>
                       <span className="text-white/60">{plan.period}</span>
                     </div>
                   </div>
-                  <ul className="space-y-3 mb-6">
+                  <ul className="space-y-3 mb-8">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3 text-white/90">
-                        <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-accent-amber" aria-hidden="true" />
+                        <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-nb-yellow" aria-hidden="true" />
                         <span className="text-sm">{feature}</span>
                       </li>
                     ))}
                   </ul>
                   <Button
                     variant={plan.variant}
-                    className="w-full"
-                    size="lg"
+                    className="btn-nb-full btn-nb-lg"
                     onClick={() => document.getElementById('form-contacto')?.scrollIntoView({ behavior: 'smooth' })}
                   >
                     {plan.cta}
                   </Button>
-                </div>
+                </Card>
               ))}
             </div>
           </div>
 
           <div className="relative">
             <div className="sticky top-24">
-              <Card variant="featured" padding="lg" className="border-accent-amber/30 bg-white/5 backdrop-blur-sm">
-                <h3 id="form-contacto" className="text-2xl font-bold text-white mb-2">Solicita tu ficha</h3>
-                <p className="text-white/70 mb-6">Completa el formulario y te contactamos en 24h para activar tu presencia.</p>
+              <Card variant="colored" padding="lg" accentColor="#FFE600" className="border-4 border-nb-yellow nb-shadow-xl">
+                <h3 id="form-contacto" className="text-2xl font-display font-bold text-white mb-2">Solicita tu ficha</h3>
+                <p className="text-white/70 mb-8">Completa el formulario y te contactamos en 24h para activar tu presencia.</p>
                 
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <Input
@@ -249,7 +249,7 @@ export function Advertise() {
                     aria-required="true"
                   />
                   
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid-nb-2">
                     <Input
                       label="Teléfono fijo/móvil *"
                       type="tel"
@@ -293,9 +293,9 @@ export function Advertise() {
                   
                   <Button
                     type="submit"
-                    variant="accent"
+                    variant="yellow"
                     size="lg"
-                    className="w-full"
+                    className="btn-nb-full btn-nb-xl"
                     loading={isSubmitting}
                     disabled={isSubmitting}
                   >
@@ -315,8 +315,8 @@ export function Advertise() {
                 </form>
 
                 {submitStatus === 'error' && (
-                  <div className="mt-4 p-3 rounded-xl bg-red-500/20 border border-red-500/30 text-red-300 text-sm text-center" role="alert">
-                    Error al enviar. Intenta nuevamente o escríbenos a comercios@todopuntaarenas.cl
+                  <div className="mt-4 p-4 rounded-none bg-nb-red/20 border-2 border-nb-red text-nb-red text-sm text-center" role="alert">
+                    Error al enviar. Intenta nuevamente o escríbenos a comercios@patagonalocal.cl
                   </div>
                 )}
               </Card>
@@ -324,15 +324,15 @@ export function Advertise() {
           </div>
         </div>
 
-        <div className="mt-16">
-          <h3 className="text-2xl font-bold text-center mb-10">¿Por qué anunciar en Patagonia Local?</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-20">
+          <h3 className="text-2xl font-display font-bold text-center mb-12">¿Por qué anunciar en Patagonia Local?</h3>
+          <div className="grid-nb-3">
             {benefits.map((benefit, index) => (
-              <Card key={index} variant="default" padding="lg" className="bg-white/5 border-white/10 h-full">
-                <div className="w-12 h-12 rounded-xl bg-accent-amber/20 flex items-center justify-center mb-4">
-                  <benefit.icon className="w-6 h-6 text-accent-amber" aria-hidden="true" />
+              <Card key={index} variant="default" padding="lg" className="bg-nb-gray border-nb-white h-full">
+                <div className="w-14 h-14 rounded-none bg-nb-yellow/20 flex items-center justify-center mb-4">
+                  <benefit.icon className="w-7 h-7 text-nb-yellow" aria-hidden="true" />
                 </div>
-                <h4 className="text-lg font-semibold text-white mb-2">{benefit.title}</h4>
+                <h4 className="text-lg font-display font-bold text-white mb-3">{benefit.title}</h4>
                 <p className="text-white/70 text-sm">{benefit.desc}</p>
               </Card>
             ))}
@@ -347,24 +347,24 @@ export function Advertise() {
         size="md"
       >
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto">
-            <CheckCircle className="w-8 h-8 text-green-600" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-none bg-nb-green flex items-center justify-center mx-auto nb-border">
+            <CheckCircle className="w-8 h-8 text-white" aria-hidden="true" />
           </div>
-          <h3 className="text-xl font-semibold text-text-default">Gracias por confiar en nosotros</h3>
+          <h3 className="text-xl font-display font-bold text-text-default">Gracias por confiar en nosotros</h3>
           <p className="text-text-muted">
             Hemos recibido tu solicitud. Nuestro equipo comercial te contactará en menos de 24 horas
             al WhatsApp o email proporcionado para activar tu ficha.
           </p>
-          <div className="bg-surface-muted rounded-xl p-4 text-left space-y-2">
-            <p className="text-sm font-medium text-text-default">Próximos pasos:</p>
+          <div className="bg-nb-gray nb-border p-4 text-left space-y-2">
+            <p className="text-sm font-display font-bold text-text-default">Próximos pasos:</p>
             <ul className="space-y-1 text-sm text-text-muted">
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" aria-hidden="true" /> Revisión de tu información</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" aria-hidden="true" /> Llamada de bienvenida (15 min)</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" aria-hidden="true" /> Activación de tu ficha</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" aria-hidden="true" /> Acceso a panel de estadísticas</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Revisión de tu información</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Llamada de bienvenida (15 min)</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Activación de tu ficha</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-nb-green flex-shrink-0" aria-hidden="true" /> Acceso a panel de estadísticas</li>
             </ul>
           </div>
-          <Button variant="primary" onClick={() => setShowSuccessModal(false)} className="w-full">
+          <Button variant="primary" onClick={() => setShowSuccessModal(false)} className="btn-nb-full btn-nb-lg">
             Entendido
           </Button>
         </div>
