@@ -43,19 +43,21 @@ export function truncate(text: string, maxLength: number): string {
   return text.slice(0, maxLength).trim() + '...';
 }
 
-export function getCurrentHour(): number {
-  return new Date().getHours();
+export function getCurrentHour(referenceDate: Date = new Date()): number {
+  return referenceDate.getHours();
 }
 
-export function isBusinessOpen(hours: Record<string, { open: string; close: string; closed: boolean }>): boolean {
+export function isBusinessOpen(
+  hours: Record<string, { open: string; close: string; closed: boolean }>,
+  referenceDate: Date = new Date()
+): boolean {
   const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-  const today = days[new Date().getDay()];
+  const today = days[referenceDate.getDay()];
   const todayHours = hours[today];
   
   if (!todayHours || todayHours.closed) return false;
   
-  const now = new Date();
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const currentMinutes = referenceDate.getHours() * 60 + referenceDate.getMinutes();
   
   const [openHour, openMin] = todayHours.open.split(':').map(Number);
   const [closeHour, closeMin] = todayHours.close.split(':').map(Number);
@@ -70,15 +72,18 @@ export function isBusinessOpen(hours: Record<string, { open: string; close: stri
   return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
 }
 
-export function getOpenStatus(hours: Record<string, { open: string; close: string; closed: boolean }>): {
+export function getOpenStatus(
+  hours: Record<string, { open: string; close: string; closed: boolean }>,
+  referenceDate: Date = new Date()
+): {
   isOpen: boolean;
   message: string;
   nextChange: string;
 } {
-  const isOpen = isBusinessOpen(hours);
+  const isOpen = isBusinessOpen(hours, referenceDate);
   const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
   const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-  const today = new Date().getDay();
+  const today = referenceDate.getDay();
   
   if (isOpen) {
     const todayHours = hours[days[today]];

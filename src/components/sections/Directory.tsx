@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
+import { ClientOnly } from '@/components/ui/ClientOnly';
 
 const categoryTabs = ['todas', ...categories.map(c => c.id)];
 
@@ -278,7 +279,7 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
 
   const catInfo = getCategoryById(comercio.categoryId);
   const stars = getStarsArray(comercio.rating);
-  const todayHours = comercio.hours[['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date().getDay()]];
+  const days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
 
   return (
     <Modal
@@ -320,18 +321,25 @@ function ComercioModal({ comercio, isOpen, onClose }: ComercioModalProps) {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className={cn(
-              'w-3 h-3 rounded-none',
-              todayHours && !todayHours.closed ? 'bg-nb-green' : 'bg-nb-red'
-            )} aria-hidden="true" />
-            <span className={cn(
-              'text-sm font-display font-bold',
-              todayHours && !todayHours.closed ? 'text-nb-green' : 'text-nb-red'
-            )}>
-              {todayHours && !todayHours.closed ? `Abierto hasta ${todayHours.close}` : 'Cerrado'}
-            </span>
-          </div>
+          <ClientOnly fallback={<span className="text-sm font-display font-bold text-text-muted">Cargando...</span>}>
+            {() => {
+              const todayHours = comercio.hours[days[new Date().getDay()]];
+              return (
+                <div className="flex items-center gap-2">
+                  <div className={cn(
+                    'w-3 h-3 rounded-none',
+                    todayHours && !todayHours.closed ? 'bg-nb-green' : 'bg-nb-red'
+                  )} aria-hidden="true" />
+                  <span className={cn(
+                    'text-sm font-display font-bold',
+                    todayHours && !todayHours.closed ? 'text-nb-green' : 'text-nb-red'
+                  )}>
+                    {todayHours && !todayHours.closed ? `Abierto hasta ${todayHours.close}` : 'Cerrado'}
+                  </span>
+                </div>
+              );
+            }}
+          </ClientOnly>
         </div>
 
         <div className="grid-nb-2">
